@@ -1,0 +1,21 @@
+model,setup,subgroup,n_subgroup,macro_f1,balanced_acc,accuracy
+"LogReg(a=0.1, bal)",04 Complete (oracle),Đủ dữ liệu ở 05,195,0.6145,0.6505,0.6308
+"LogReg(a=0.1, bal)",04 Complete (oracle),Thiếu ≥1 biến ở 05,240,0.6024,0.6532,0.6125
+"LogReg(a=0.1, bal)",05 Median,Đủ dữ liệu ở 05,195,0.6073,0.6554,0.6308
+"LogReg(a=0.1, bal)",05 Median,Thiếu ≥1 biến ở 05,240,0.6053,0.65,0.6167
+"LogReg(a=0.1, bal)",05 Median + Ind,Đủ dữ liệu ở 05,195,0.6338,0.6756,0.6564
+"LogReg(a=0.1, bal)",05 Median + Ind,Thiếu ≥1 biến ở 05,240,0.5849,0.6415,0.5917
+"LogReg(a=0.1, bal)",05 Iterative,Đủ dữ liệu ở 05,195,0.6257,0.6744,0.6462
+"LogReg(a=0.1, bal)",05 Iterative,Thiếu ≥1 biến ở 05,240,0.6203,0.6624,0.6333
+"LogReg(a=0.1, bal)",05 Iterative + Ind,Đủ dữ liệu ở 05,195,0.6158,0.6622,0.641
+"LogReg(a=0.1, bal)",05 Iterative + Ind,Thiếu ≥1 biến ở 05,240,0.6285,0.6814,0.6333
+"RF(d=6, bal)",04 Complete (oracle),Đủ dữ liệu ở 05,195,0.5896,0.6169,0.6154
+"RF(d=6, bal)",04 Complete (oracle),Thiếu ≥1 biến ở 05,240,0.6375,0.6759,0.6375
+"RF(d=6, bal)",05 Median,Đủ dữ liệu ở 05,195,0.5774,0.608,0.6051
+"RF(d=6, bal)",05 Median,Thiếu ≥1 biến ở 05,240,0.6106,0.6488,0.6167
+"RF(d=6, bal)",05 Median + Ind,Đủ dữ liệu ở 05,195,0.587,0.6313,0.6103
+"RF(d=6, bal)",05 Median + Ind,Thiếu ≥1 biến ở 05,240,0.599,0.636,0.6083
+"RF(d=6, bal)",05 Iterative,Đủ dữ liệu ở 05,195,0.5789,0.6049,0.6
+"RF(d=6, bal)",05 Iterative,Thiếu ≥1 biến ở 05,240,0.6072,0.6467,0.6083
+"RF(d=6, bal)",05 Iterative + Ind,Đủ dữ liệu ở 05,195,0.5839,0.6087,0.6051
+"RF(d=6, bal)",05 Iterative + Ind,Thiếu ≥1 biến ở 05,240,0.6214,0.6604,0.625

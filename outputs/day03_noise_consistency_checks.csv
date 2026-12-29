@@ -1,0 +1,16 @@
+check_group,file,check_name,n_affected,criterion,status
+1. Trùng lặp,01_mri_summary_dx.csv,Trùng SYNTH_ID hoặc trùng toàn dòng,0,SYNTH_ID duy nhất & không có dòng lặp,PASS
+1. Trùng lặp,04_multimodal_complete.csv,Trùng SYNTH_ID hoặc trùng toàn dòng,0,SYNTH_ID duy nhất & không có dòng lặp,PASS
+1. Trùng lặp,05_multimodal_missing.csv,Trùng SYNTH_ID hoặc trùng toàn dòng,0,SYNTH_ID duy nhất & không có dòng lặp,PASS
+2. Nhất quán công thức,01_mri_summary_dx.csv,6 cột *_ICV_ratio khớp raw / ICV,0,|diff| <= 1e-6 (max_err=5.35e-08),PASS
+2. Nhất quán công thức,04_multimodal_complete.csv,6 cột *_ICV_ratio khớp raw / ICV,0,|diff| <= 1e-6 (max_err=5.35e-08),PASS
+2. Nhất quán công thức,05 vs 04,Ô không thiếu ở 05 khớp giá trị gốc ở 04,0,diff == 0 (max_diff=0.00e+00),PASS
+3. Miền giá trị sinh học,01_mri_summary_dx.csv,"AGE ngoài khoảng [18, 110]",0,18 <= AGE <= 110,PASS
+3. Miền giá trị sinh học,01_mri_summary_dx.csv,"PTEDUCAT ngoài khoảng [0, 25]",0,0 <= PTEDUCAT <= 25,PASS
+3. Miền giá trị sinh học,01_mri_summary_dx.csv,Thể tích MRI <= 0,0,Tất cả thể tích > 0,PASS
+3. Miền giá trị sinh học,01_mri_summary_dx.csv,WholeBrain >= ICV,0,Nhu mô não phải nhỏ hơn hộp sọ,PASS
+3. Miền giá trị sinh học,01_mri_summary_dx.csv,Ventricles >= ICV,0,Não thất phải nhỏ hơn hộp sọ,PASS
+3. Miền giá trị sinh học,04_multimodal_complete.csv,"APOE4 không thuộc {0, 1, 2}",0,"Số alen nguyên thuộc {0, 1, 2}",PASS
+3. Miền giá trị sinh học,04_multimodal_complete.csv,"MMSE ngoài khoảng [0, 30]",0,0 <= MMSE <= 30,PASS
+3. Miền giá trị sinh học,04_multimodal_complete.csv,CSF/PET <= 0,0,Chỉ số sinh học & PET > 0,PASS
+4. Nhất quán nhãn,05_multimodal_missing.csv,DX khớp DX_AD_CN khi không trống; MCI luôn trống DX_AD_CN,0,DX == DX_AD_CN cho AD/CN; NaN cho MCI,PASS

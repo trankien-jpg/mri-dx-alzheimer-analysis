@@ -1,0 +1,7 @@
+structure,corr_raw_vs_ratio,corr_raw_vs_icv,corr_ratio_vs_icv
+Ventricles,0.9829,0.4455,0.2787
+Hippocampus,0.8371,0.1703,-0.3943
+WholeBrain,0.4574,0.6468,-0.3813
+Entorhinal,0.8871,0.2114,-0.2614
+Fusiform,0.7547,0.3226,-0.3758
+MidTemp,0.7491,0.3648,-0.3419

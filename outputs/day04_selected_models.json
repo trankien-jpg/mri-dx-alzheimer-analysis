@@ -1,0 +1,130 @@
+{
+  "random_state": 42,
+  "selected_feature_set": "demo+ratios+ICV",
+  "feature_set_avg_best_macro_f1": {
+    "demo+ratios+ICV": 0.4655,
+    "demo+ratios": 0.4544
+  },
+  "selected_models": {
+    "Dummy": {
+      "model_label": "Dummy(most_frequent)",
+      "feature_set": "demo+ratios+ICV",
+      "num_cols": [
+        "AGE",
+        "PTEDUCAT",
+        "ICV",
+        "Ventricles_ICV_ratio",
+        "Hippocampus_ICV_ratio",
+        "WholeBrain_ICV_ratio",
+        "Entorhinal_ICV_ratio",
+        "Fusiform_ICV_ratio",
+        "MidTemp_ICV_ratio"
+      ],
+      "cat_cols": [
+        "PTGENDER"
+      ],
+      "params": {
+        "strategy": "most_frequent"
+      },
+      "val_macro_f1": 0.2056,
+      "val_balanced_accuracy": 0.3333,
+      "val_accuracy": 0.446,
+      "val_recall_CN": 0.0,
+      "val_recall_MCI": 1.0,
+      "val_recall_AD": 0.0
+    },
+    "LogisticRegression": {
+      "model_label": "LogReg(a=0.1, bal)",
+      "feature_set": "demo+ratios+ICV",
+      "num_cols": [
+        "AGE",
+        "PTEDUCAT",
+        "ICV",
+        "Ventricles_ICV_ratio",
+        "Hippocampus_ICV_ratio",
+        "WholeBrain_ICV_ratio",
+        "Entorhinal_ICV_ratio",
+        "Fusiform_ICV_ratio",
+        "MidTemp_ICV_ratio"
+      ],
+      "cat_cols": [
+        "PTGENDER"
+      ],
+      "params": {
+        "alpha": 0.1,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.4546,
+      "val_balanced_accuracy": 0.5155,
+      "val_accuracy": 0.4713,
+      "val_recall_CN": 0.6667,
+      "val_recall_MCI": 0.2371,
+      "val_recall_AD": 0.6429
+    },
+    "RandomForest": {
+      "model_label": "RF(d=6, bal)",
+      "feature_set": "demo+ratios+ICV",
+      "num_cols": [
+        "AGE",
+        "PTEDUCAT",
+        "ICV",
+        "Ventricles_ICV_ratio",
+        "Hippocampus_ICV_ratio",
+        "WholeBrain_ICV_ratio",
+        "Entorhinal_ICV_ratio",
+        "Fusiform_ICV_ratio",
+        "MidTemp_ICV_ratio"
+      ],
+      "cat_cols": [
+        "PTGENDER"
+      ],
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "val_macro_f1": 0.4679,
+      "val_balanced_accuracy": 0.505,
+      "val_accuracy": 0.4828,
+      "val_recall_CN": 0.6433,
+      "val_recall_MCI": 0.3144,
+      "val_recall_AD": 0.5571
+    },
+    "HistGradientBoosting": {
+      "model_label": "HistGB(d=3, none)",
+      "feature_set": "demo+ratios+ICV",
+      "num_cols": [
+        "AGE",
+        "PTEDUCAT",
+        "ICV",
+        "Ventricles_ICV_ratio",
+        "Hippocampus_ICV_ratio",
+        "WholeBrain_ICV_ratio",
+        "Entorhinal_ICV_ratio",
+        "Fusiform_ICV_ratio",
+        "MidTemp_ICV_ratio"
+      ],
+      "cat_cols": [
+        "PTGENDER"
+      ],
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "class_weight": null,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.4741,
+      "val_balanced_accuracy": 0.4668,
+      "val_accuracy": 0.5103,
+      "val_recall_CN": 0.6199,
+      "val_recall_MCI": 0.4948,
+      "val_recall_AD": 0.2857
+    }
+  },
+  "note": "Selected strictly on validation split (n=435). Locked test split (n=435) untouched."
+}

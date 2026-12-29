@@ -1,0 +1,10 @@
+true_DX,pred_DX,is_correct,count,class_total,row_pct
+CN,CN,True,105,172,61.05
+CN,MCI,False,48,172,27.91
+CN,AD,False,19,172,11.05
+MCI,CN,False,70,194,36.08
+MCI,MCI,True,72,194,37.11
+MCI,AD,False,52,194,26.8
+AD,CN,False,7,69,10.14
+AD,MCI,False,18,69,26.09
+AD,AD,True,44,69,63.77

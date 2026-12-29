@@ -1,0 +1,13 @@
+family,model_label,true_DX,pred_CN,pred_MCI,pred_AD,row_total
+Dummy,Dummy(most_frequent),CN,0,172,0,172
+Dummy,Dummy(most_frequent),MCI,0,194,0,194
+Dummy,Dummy(most_frequent),AD,0,69,0,69
+LogisticRegression,"LogReg(a=0.1, bal)",CN,116,33,23,172
+LogisticRegression,"LogReg(a=0.1, bal)",MCI,64,65,65,194
+LogisticRegression,"LogReg(a=0.1, bal)",AD,7,14,48,69
+RandomForest,"RF(d=6, bal)",CN,105,48,19,172
+RandomForest,"RF(d=6, bal)",MCI,70,72,52,194
+RandomForest,"RF(d=6, bal)",AD,7,18,44,69
+HistGradientBoosting,"HistGB(d=3, none)",CN,102,67,3,172
+HistGradientBoosting,"HistGB(d=3, none)",MCI,63,121,10,194
+HistGradientBoosting,"HistGB(d=3, none)",AD,7,39,23,69

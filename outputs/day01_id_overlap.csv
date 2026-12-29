@@ -1,0 +1,8 @@
+,01_mri_summary_dx.csv,02_mri_summary_mmse.csv,03_cortical_thickness_reduced.csv,03b_cortical_thickness_full.csv,04_multimodal_complete.csv,05_multimodal_missing.csv,06_external_hospital.csv
+01_mri_summary_dx.csv,2175.0,2175.0,2175.0,2175.0,2175.0,2175.0,0.0
+02_mri_summary_mmse.csv,2175.0,2175.0,2175.0,2175.0,2175.0,2175.0,0.0
+03_cortical_thickness_reduced.csv,2175.0,2175.0,2175.0,2175.0,2175.0,2175.0,0.0
+03b_cortical_thickness_full.csv,2175.0,2175.0,2175.0,2175.0,2175.0,2175.0,0.0
+04_multimodal_complete.csv,2175.0,2175.0,2175.0,2175.0,2175.0,2175.0,0.0
+05_multimodal_missing.csv,2175.0,2175.0,2175.0,2175.0,2175.0,2175.0,0.0
+06_external_hospital.csv,0.0,0.0,0.0,0.0,0.0,0.0,2175.0

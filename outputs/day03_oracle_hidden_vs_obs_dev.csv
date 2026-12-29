@@ -1,0 +1,6 @@
+feature,n_hidden_in_05_dev,n_observed_in_05_dev,median_true_when_hidden,median_true_when_observed,mannwhitney_u,mannwhitney_p
+ABETA,236,1504,765.4283,808.6064,164980.0,0.08173
+TAU,254,1486,275.7659,270.3594,201750.0,0.07833
+PTAU,255,1485,25.3237,25.5274,191683.0,0.75172
+AMYLOID_PET,269,1471,1.4525,1.4468,202701.0,0.52202
+FDG,273,1467,1.238,1.2402,196585.0,0.63112

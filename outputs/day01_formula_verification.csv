@@ -1,0 +1,35 @@
+file,target_col,candidate_formula,max_abs_diff,mean_abs_diff,exact_match_1e-6
+01_mri_summary_dx.csv,Ventricles_ICV_ratio,Ventricles / ICV,1.8860050118862937e-09,4.963322550680201e-10,True
+01_mri_summary_dx.csv,Hippocampus_ICV_ratio,Hippocampus / ICV,2.2709827768307989e-10,7.850161959334372e-11,True
+01_mri_summary_dx.csv,WholeBrain_ICV_ratio,WholeBrain / ICV,5.351794973851298e-08,1.604203712029881e-08,True
+01_mri_summary_dx.csv,Entorhinal_ICV_ratio,Entorhinal / ICV,1.5254741957473894e-10,4.5400033983371233e-11,True
+01_mri_summary_dx.csv,Fusiform_ICV_ratio,Fusiform / ICV,1.1605739390352365e-09,3.2736790425750397e-10,True
+01_mri_summary_dx.csv,MidTemp_ICV_ratio,MidTemp / ICV,1.2018308084837948e-09,3.466522132475368e-10,True
+03b_cortical_thickness_full.csv,Bilateral_Vis_mean,(LH_Vis_mean + RH_Vis_mean) / 2,5.000000058430487e-08,2.480459773508006e-08,True
+03b_cortical_thickness_full.csv,Vis_asymmetry,(LH_Vis_mean - RH_Vis_mean) / Bilateral_Vis_mean,5.011970668003518e-08,1.6996054118834176e-08,True
+03b_cortical_thickness_full.csv,Vis_asymmetry,(LH_Vis_mean - RH_Vis_mean) / (LH_Vis_mean + RH_Vis_mean) [doi chieu],0.03948528836989863,0.014747584904031809,False
+03b_cortical_thickness_full.csv,Bilateral_SomMot_mean,(LH_SomMot_mean + RH_SomMot_mean) / 2,5.000000058430487e-08,2.5471264422707e-08,True
+03b_cortical_thickness_full.csv,SomMot_asymmetry,(LH_SomMot_mean - RH_SomMot_mean) / Bilateral_SomMot_mean,4.6622910301538645e-08,1.5359577214258206e-08,True
+03b_cortical_thickness_full.csv,SomMot_asymmetry,(LH_SomMot_mean - RH_SomMot_mean) / (LH_SomMot_mean + RH_SomMot_mean) [doi chieu],0.027241400967114204,0.004687477695146605,False
+03b_cortical_thickness_full.csv,Bilateral_DorsAttn_mean,(LH_DorsAttn_mean + RH_DorsAttn_mean) / 2,5.000000058430487e-08,2.6022988561470616e-08,True
+03b_cortical_thickness_full.csv,DorsAttn_asymmetry,(LH_DorsAttn_mean - RH_DorsAttn_mean) / Bilateral_DorsAttn_mean,4.692570726785861e-08,1.4871909922202525e-08,True
+03b_cortical_thickness_full.csv,DorsAttn_asymmetry,(LH_DorsAttn_mean - RH_DorsAttn_mean) / (LH_DorsAttn_mean + RH_DorsAttn_mean) [doi chieu],0.03167797694547386,0.007350067810410449,False
+03b_cortical_thickness_full.csv,Bilateral_SalVentAttn_mean,(LH_SalVentAttn_mean + RH_SalVentAttn_mean) / 2,5.000000058430487e-08,2.4758620748264616e-08,True
+03b_cortical_thickness_full.csv,SalVentAttn_asymmetry,(LH_SalVentAttn_mean - RH_SalVentAttn_mean) / Bilateral_SalVentAttn_mean,4.006044886420944e-08,1.3189001286572531e-08,True
+03b_cortical_thickness_full.csv,SalVentAttn_asymmetry,(LH_SalVentAttn_mean - RH_SalVentAttn_mean) / (LH_SalVentAttn_mean + RH_SalVentAttn_mean) [doi chieu],0.029435384049857495,0.008177288361033463,False
+03b_cortical_thickness_full.csv,Bilateral_Limbic_mean,(LH_Limbic_mean + RH_Limbic_mean) / 2,5.000000058430487e-08,2.5655172474100043e-08,True
+03b_cortical_thickness_full.csv,Limbic_asymmetry,(LH_Limbic_mean - RH_Limbic_mean) / Bilateral_Limbic_mean,3.775885878271046e-08,1.267302674882081e-08,True
+03b_cortical_thickness_full.csv,Limbic_asymmetry,(LH_Limbic_mean - RH_Limbic_mean) / (LH_Limbic_mean + RH_Limbic_mean) [doi chieu],0.05726217574331207,0.009348778471557868,False
+03b_cortical_thickness_full.csv,Bilateral_Cont_mean,(LH_Cont_mean + RH_Cont_mean) / 2,5.000000058430487e-08,2.5632183966961285e-08,True
+03b_cortical_thickness_full.csv,Cont_asymmetry,(LH_Cont_mean - RH_Cont_mean) / Bilateral_Cont_mean,4.556696984320263e-08,1.5228894964173593e-08,True
+03b_cortical_thickness_full.csv,Cont_asymmetry,(LH_Cont_mean - RH_Cont_mean) / (LH_Cont_mean + RH_Cont_mean) [doi chieu],0.044667805642832056,0.017797550813794742,False
+03b_cortical_thickness_full.csv,Bilateral_Default_mean,(LH_Default_mean + RH_Default_mean) / 2,5.000000058430487e-08,2.556321844656591e-08,True
+03b_cortical_thickness_full.csv,Default_asymmetry,(LH_Default_mean - RH_Default_mean) / Bilateral_Default_mean,4.2183512453941585e-08,1.4120942549632916e-08,True
+03b_cortical_thickness_full.csv,Default_asymmetry,(LH_Default_mean - RH_Default_mean) / (LH_Default_mean + RH_Default_mean) [doi chieu],0.03288064340509003,0.007468486940744721,False
+03b_cortical_thickness_full.csv,Default_combined_mean,"mean(Default_Temporal_mean, Default_Parietal_mean, Default_pCunPCC_mean, Default_PHC_mean)",7.50000004323681e-08,2.5977011521160286e-08,True
+03b_cortical_thickness_full.csv,Global_cortical_mean,mean(200 parcel columns LH_*/RH_*),5.599999974847947e-08,2.5178298872037493e-08,True
+03b vs 04 (by SYNTH_ID),LH_Default_mean,03b[col] == 04[col],0.0,0.0,True
+03b vs 04 (by SYNTH_ID),RH_Default_mean,03b[col] == 04[col],0.0,0.0,True
+03b vs 04 (by SYNTH_ID),Bilateral_Default_mean,03b[col] == 04[col],0.0,0.0,True
+03b vs 04 (by SYNTH_ID),Default_asymmetry,03b[col] == 04[col],0.0,0.0,True
+03b vs 04 (by SYNTH_ID),Default_combined_mean,03b[col] == 04[col],0.0,0.0,True

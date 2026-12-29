@@ -1,0 +1,8 @@
+file,n_rows,n_cols,n_unique_ids,n_dup_ids,target_columns,total_missing_cells,total_missing_pct,missing_excl_dx_ad_cn_cells,missing_excl_dx_ad_cn_pct
+01_mri_summary_dx.csv,2175,19,2175,0,"DX, DX_AD_CN",969,2.3448,0,0.0
+02_mri_summary_mmse.csv,2175,18,2175,0,MMSE,0,0.0,0,0.0
+03_cortical_thickness_reduced.csv,2175,37,2175,0,"DX, DX_AD_CN, MMSE",969,1.2041,0,0.0
+03b_cortical_thickness_full.csv,2175,254,2175,0,"DX, DX_AD_CN, MMSE",969,0.1754,0,0.0
+04_multimodal_complete.csv,2175,32,2175,0,"DX, DX_AD_CN, MMSE",969,1.3922,0,0.0
+05_multimodal_missing.csv,2175,32,2175,0,"DX, DX_AD_CN, MMSE",2575,3.6997,1606,2.3819
+06_external_hospital.csv,2175,32,2175,0,"DX, DX_AD_CN, MMSE",3538,5.0833,2564,3.8027
