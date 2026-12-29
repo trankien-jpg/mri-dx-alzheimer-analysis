@@ -200,7 +200,7 @@ Hướng ưu tiên là đóng băng hai pipeline (`Iterative` và `Iterative + I
 
 ### Phụ lục B. Ghi chép sử dụng LLM và kiểm chứng công thức
 
-Sử dụng công cụ LLM (`[ghi rõ tên công cụ thực tế đã dùng]`) để tra cứu ý nghĩa cột theo chuẩn ADNI, quy ước 200 vùng Schaefer 2018 và khung lập từ điển dữ liệu (không dùng LLM để dự đoán nhãn). Các prompt chính: (1) *"Giải thích ý nghĩa, vai trò và đơn vị giả định của các nhóm cột MRI tổng hợp, `*_ICV_ratio`, `APOE4`, `ABETA`, `TAU`, `PTAU`, `AMYLOID_PET` và `FDG` theo chuẩn ADNI."* (2) *"Giải thích cấu trúc đặt tên `LH_*`, `RH_*`, `Bilateral_*_mean` và `*_asymmetry` theo bản đồ vỏ não Schaefer 2018."*
+Sử dụng công cụ LLM (ChatGPT, OpenAI) để tra cứu ý nghĩa cột theo chuẩn ADNI, quy ước 200 vùng Schaefer 2018 và khung lập từ điển dữ liệu (không dùng LLM để dự đoán nhãn). Các prompt chính: (1) *"Giải thích ý nghĩa, vai trò và đơn vị giả định của các nhóm cột MRI tổng hợp, `*_ICV_ratio`, `APOE4`, `ABETA`, `TAU`, `PTAU`, `AMYLOID_PET` và `FDG` theo chuẩn ADNI."* (2) *"Giải thích cấu trúc đặt tên `LH_*`, `RH_*`, `Bilateral_*_mean` và `*_asymmetry` theo bản đồ vỏ não Schaefer 2018."*
 
 *Bảng B.1. Kiểm chứng công thức `*_asymmetry` trên 7 mạng lưới của bảng `03b` (n = 2.175).*
 
