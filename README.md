@@ -20,9 +20,9 @@ mri-dx-alzheimer-analysis/
 ├── outputs/                             # Bảng CSV/JSON, splits_synth_id.csv và environment_versions.txt
 │   └── figures/                         # 12 biểu đồ PNG (fig01 đến fig12)
 ├── report/
-│   ├── Bao_Cao_Phan_Tich_MRI_DX.pdf     # Báo cáo chính dạng PDF (khuyên dùng khi đọc/chấm)
-│   ├── Bao_Cao_Phan_Tich_MRI_DX.docx    # Báo cáo chính dạng Word (có thể chỉnh sửa)
-│   └── Bao_Cao_Phan_Tich_MRI_DX.md      # Phiên bản Markdown tham khảo
+│   ├── Bao cao.pdf                      # Báo cáo chính dạng PDF (khuyên dùng khi đọc/chấm)
+│   ├── Bao cao.docx                     # Báo cáo chính dạng Word (có thể chỉnh sửa)
+│   └── Bao cao.md                       # Phiên bản Markdown tham khảo
 ├── run_all.py                           # Chạy lại toàn bộ 7 script theo đúng thứ tự
 ├── requirements.txt                     # Phiên bản thư viện chính
 └── README.md                            # Hướng dẫn sử dụng và tái lập kết quả
