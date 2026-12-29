@@ -41,15 +41,21 @@ Sáu bảng nội bộ (`01` đến `05`) dùng chung chính xác 2.175/2.175 m�
 
 Các cột được phân thành bảy nhóm chính (bảng chi tiết tại Phụ lục A): định danh và nguồn cohort (`SYNTH_ID`, `SYNTH_COHORT`), nhân khẩu học và di truyền (`AGE`, `PTGENDER`, `PTEDUCAT`, `APOE4`), bảy thể tích MRI tổng hợp (`Ventricles`, `Hippocampus`, `WholeBrain`, `Entorhinal`, `Fusiform`, `MidTemp`, `ICV`), sáu tỷ lệ `*_ICV_ratio`, các đặc trưng độ dày vỏ não Schaefer 2018 (200 vùng ở `03b`, 30 vùng ở `03`), năm dấu ấn CSF/PET (`ABETA`, `TAU`, `PTAU`, `AMYLOID_PET`, `FDG`) và ba cột nhãn (`DX`, `DX_AD_CN`, `MMSE`). Do không có tài liệu metadata gốc kèm theo, các đơn vị như mm³ (MRI), mm (vỏ não), pg/mL (CSF) và SUVR (PET) được đánh dấu là suy luận theo chuẩn ADNI/FreeSurfer. Các công thức dẫn xuất đều khớp khi kiểm chứng bằng code (`*_ICV_ratio` có sai số tối đa `5,35e-8`; các biến tổng hợp mạng `03b` có sai số tối đa `7,50e-8`).
 
+Để trực quan hóa bối cảnh giải phẫu và đối chiếu các bộ dữ liệu mở tham chiếu (**ADNI**, **OASIS 1–4**, **AIBL**, **PPMI**), Hình 1 minh họa ảnh MRI T1 thực tế qua ba giai đoạn `CN`, `MCI`, `AD` cùng so sánh giải phẫu vùng hồi hải mã, entorhinal và não thất; Hình 2 minh họa bản đồ 7 mạng lưới chức năng Schaefer 2018 tương ứng với các bảng vỏ não `03` và `03b`.
+
+![Hình 1a — MRI T1 ADNI (Normal, MCI, AD), Chandra et al. 2019 (CC BY 4.0)](../outputs/reference_brains/adni_control_mci_ad_t1.jpg)
+![Hình 1b — So sánh giải phẫu não Bình thường vs Alzheimer, NIH/NIA (Public Domain)](../outputs/reference_brains/nia_normal_vs_ad_brain.jpg)
+![Hình 2 — Bản đồ phân vùng vỏ não 7 mạng lưới Schaefer 2018 (ThomasYeoLab)](../outputs/reference_brains/schaefer2018_7network_atlas.png)
+
 ### 1.3. Phân tích khám phá bảng `01` trên tập phát triển (`dev`, n = 1.740)
 
 Toàn bộ phân tích có sử dụng nhãn `DX` chỉ chạy trên `dev = train + val` (`n = 1.740`) sau khi khóa riêng tập `test` (`n = 435`).
 
 **Phát hiện 1 (mất cân bằng lớp `DX`).** Trên toàn bảng `01`, `MCI` chiếm `44,55%` (969 mẫu), `CN` chiếm `39,45%` (858 mẫu) và `AD` chỉ chiếm `16,00%` (348 mẫu). Một bộ dự đoán luôn trả về `MCI` vẫn đạt Accuracy `44,6%` dù bỏ sót toàn bộ ca `AD`. Vì vậy, báo cáo dùng `Macro-F1`, `Balanced Accuracy` và `Recall` từng lớp làm thước đo chính và thử nghiệm `class_weight='balanced'` trên `validation`.
 
-![Hình 1](../outputs/figures/fig01_dx_distribution.png)
+![Hình 3](../outputs/figures/fig01_dx_distribution.png)
 
-**Phát hiện 2 (xu hướng đơn điệu và chồng lấn `MCI`).** Các tỷ lệ MRI biến đổi đúng chiều thoái hóa thần kinh từ `CN` sang `MCI` sang `AD` (Bảng 2, Hình 2), trong khi `ICV` (`p = 0,906`) và `PTEDUCAT` (`p = 0,972`) gần như không phân biệt lớp. Dù vậy, khoảng tứ phân vị của `MCI` chồng lấn sâu với cả `CN` lẫn `AD`, báo hiệu sai số mô hình sẽ tập trung quanh ranh giới `MCI`.
+**Phát hiện 2 (xu hướng đơn điệu và chồng lấn `MCI`).** Các tỷ lệ MRI biến đổi đúng chiều thoái hóa thần kinh từ `CN` sang `MCI` sang `AD` (Bảng 2, Hình 4), trong khi `ICV` (`p = 0,906`) và `PTEDUCAT` (`p = 0,972`) gần như không phân biệt lớp. Dù vậy, khoảng tứ phân vị của `MCI` chồng lấn sâu với cả `CN` lẫn `AD`, báo hiệu sai số mô hình sẽ tập trung quanh ranh giới `MCI`.
 
 *Bảng 2. Trung vị (IQR) một số đặc trưng tiêu biểu theo DX trên tập dev (n = 1.740).*
 
@@ -64,12 +70,12 @@ Toàn bộ phân tích có sử dụng nhãn `DX` chỉ chạy trên `dev = trai
 | ICV | 1.527.159 (89.846) | 1.528.115 (91.445) | 1.529.899 (94.437) | 0,03 | 0,9060 |
 | PTEDUCAT | 16,00 (2,00) | 16,00 (2,00) | 16,00 (2,00) | -0,02 | 0,9720 |
 
-![Hình 2](../outputs/figures/fig02_mri_by_dx_boxplots.png)
+![Hình 4](../outputs/figures/fig02_mri_by_dx_boxplots.png)
 
 **Phát hiện 3 (đa cộng tuyến thể tích gốc và `*_ICV_ratio`).** Tương quan Pearson giữa cặp gốc và tỷ lệ rất cao (`Ventricles`: `0,9829`, `Entorhinal`: `0,8871`, `Hippocampus`: `0,8371`, `Fusiform`: `0,7547`, `MidTemp`: `0,7491`). Nam giới (`n = 883`) cũng có trung vị `ICV` (`1.543.854`) cao hơn nữ giới (`n = 857`; `1.510.868`) dù tỷ lệ bệnh gần tương đồng (`AD`: `16,99%` so với `15,05%`). Do đó, mô hình chính ưu tiên sáu tỷ lệ `*_ICV_ratio` cùng biến nhân khẩu học và kiểm tra thêm/bớt cột `ICV` trên `validation`.
 
-![Hình 3a](../outputs/figures/fig03_correlation_heatmap.png)
-![Hình 3b](../outputs/figures/fig04_gender_icv_and_raw_vs_ratio.png)
+![Hình 5a](../outputs/figures/fig03_correlation_heatmap.png)
+![Hình 5b](../outputs/figures/fig04_gender_icv_and_raw_vs_ratio.png)
 
 ## 2. Đánh giá dữ liệu thiếu và nhiễu (`04` so với `05`)
 
@@ -88,7 +94,7 @@ Toàn bộ phân tích có sử dụng nhãn `DX` chỉ chạy trên `dev = trai
 | FDG | 341 (15,68%) | 97/686 (14,1%) | 127/775 (16,4%) | 49/279 (17,6%) | 0,3214 |
 | Thiếu ≥ 1 biến | 1.174 (53,98%) | 342/686 (49,9%) | 425/775 (54,8%) | 167/279 (59,9%) | 0,0127 |
 
-![Hình 4](../outputs/figures/fig05_missingness_overview.png)
+![Hình 6](../outputs/figures/fig05_missingness_overview.png)
 
 ### 2.2. Kiểm tra nhiễu, bất nhất và điểm ngoại lệ
 
@@ -114,7 +120,7 @@ Bài toán dự đoán 3 lớp `DX` trên bảng `01` loại bỏ `SYNTH_ID`, `D
 | Kiểm định nội bộ (val) | 435 | 20,0% | 171 (39,31%) | 194 (44,60%) | 70 (16,09%) |
 | Kiểm tra cuối (test, đã khóa) | 435 | 20,0% | 172 (39,54%) | 194 (44,60%) | 69 (15,86%) |
 
-![Hình 5](../outputs/figures/fig07_val_model_comparison.png)
+![Hình 7](../outputs/figures/fig07_val_model_comparison.png)
 
 ### 3.2. Kết quả đánh giá trên tập `test` đã khóa (`n = 435`)
 
@@ -127,7 +133,7 @@ Bài toán dự đoán 3 lớp `DX` trên bảng `01` loại bỏ `SYNTH_ID`, `D
 | RF(d=6, bal) | 0,4679 | 0,5017 | 0,5398 | 0,5080 | 0,6105 | 0,3711 | 0,6377 (44/69) |
 | HistGB(d=3, none) | 0,4741 | 0,5353 | 0,5167 | 0,5655 | 0,5930 | 0,6237 | 0,3333 (23/69) |
 
-![Hình 6](../outputs/figures/fig08_test_confusion_matrices.png)
+![Hình 8](../outputs/figures/fig08_test_confusion_matrices.png)
 
 `HistGB(d=3, none)` đạt Macro-F1 (`0,5353`) và Accuracy (`0,5655`) cao nhất nhưng bỏ sót 46/69 ca `AD` (`66,7%`). Hai mô hình cân bằng trọng số phát hiện `63,8%` đến `69,6%` ca `AD`, đổi lại giảm Recall ở lớp `MCI`. Điểm `test` cao hơn `val` khoảng `+0,03` đến `+0,06` phù hợp với dao động lấy mẫu tự nhiên ở `n = 435`.
 
@@ -135,8 +141,8 @@ Bài toán dự đoán 3 lớp `DX` trên bảng `01` loại bỏ `SYNTH_ID`, `D
 
 Trong 194 ca `MCI` trên `test`, mô hình đoán đúng 72 (`37,1%`), nhầm `CN` 70 (`36,1%`) và nhầm `AD` 52 (`26,8%`). Nhóm `MCI → CN` có hồi hải mã lớn hơn (`0,00466` so với `0,00435`, `p < 1e-4`) và não thất nhỏ hơn (`0,02186` so với `0,02466`); nhóm `MCI → AD` lại teo rõ hơn (`0,00408`) và lớn tuổi hơn (`74,67` so với `71,86`). Trong 69 ca `AD`, 25 ca bị bỏ sót (`36,2%`: 18 → `MCI`, 7 → `CN`) có trung vị `Hippocampus_ICV_ratio = 0,00436` (so với `0,00390` ở nhóm đoán đúng, `p < 1e-4`), gần trùng nhóm `MCI` đúng (`0,00435`). Ba đặc trưng quan trọng nhất trên `train` là `Hippocampus_ICV_ratio` (`0,234`), `Entorhinal_ICV_ratio` (`0,190`) và `Ventricles_ICV_ratio` (`0,139`).
 
-![Hình 7a](../outputs/figures/fig09_error_analysis_mci.png)
-![Hình 7b](../outputs/figures/fig10_error_analysis_ad_and_importance.png)
+![Hình 9a](../outputs/figures/fig09_error_analysis_mci.png)
+![Hình 9b](../outputs/figures/fig10_error_analysis_ad_and_importance.png)
 
 ## 4. Thí nghiệm tự chọn (`04` so với `05`) và hướng nghiên cứu ưu tiên
 
@@ -161,8 +167,8 @@ Giữ cố định danh sách `SYNTH_ID`, hai mô hình (`LogReg(a=0.1, bal)`, `
 | RF(d=6, bal) | 05 Iterative | 0,5563 | 0,5977 | 0,6301 | 0,7616 | 0,4330 | 0,6957 |
 | RF(d=6, bal) | 05 Iterative + Ind | 0,5541 | 0,6080 | 0,6393 | 0,7791 | 0,4433 | 0,6957 |
 
-![Hình 8](../outputs/figures/fig11_exp_04_vs_05_comparison.png)
-![Hình 9](../outputs/figures/fig12_exp_subgroup_and_imputation_error.png)
+![Hình 10](../outputs/figures/fig11_exp_04_vs_05_comparison.png)
+![Hình 11](../outputs/figures/fig12_exp_subgroup_and_imputation_error.png)
 
 Đa phương thức nâng `Test Macro-F1` thêm `+0,0953` (`LogReg`) và `+0,1176` (`RF`). Về tái tạo ô thiếu trên `test` (Bảng A.3), `IterativeImputer` vượt `Median` trên cả 5/5 cột (`R² = 0,2807` đến `0,6227` so với xấp xỉ `0`). Trên `LogReg`, cấu hình `05 Iterative + Ind` (`0,6271`) nhỉnh hơn cả bản đầy đủ `04` (`0,6084`), nhiều khả năng do cờ báo thiếu khai thác tín hiệu thiếu liên quan tới `DX` (*shortcut learning*).
 
@@ -233,3 +239,6 @@ Sử dụng công cụ LLM (ChatGPT, OpenAI) để tra cứu ý nghĩa cột the
 2. Schaefer, A. et al. (2018). *Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI.* Cerebral Cortex, 29(8), 3095–3114.
 3. van Buuren, S. (2018). *Flexible Imputation of Missing Data* (2nd ed.). https://stefvanbuuren.name/fimd/
 4. scikit-learn Documentation — Common pitfalls and recommended practices: https://scikit-learn.org/stable/common_pitfalls.html
+5. Chandra, A., Dervenoulas, G., & Politis, M. (2019). *Magnetic resonance imaging in Alzheimer's disease and mild cognitive impairment.* Journal of Neurology, 266, 1293–1302 (ảnh T1 MPRAGE từ ADNI, CC BY 4.0).
+6. National Institute on Aging / NIH. Alzheimer's disease brain comparison illustration (Public Domain).
+7. Các bộ dữ liệu hình ảnh thần kinh tham chiếu: OASIS (1–4) (https://www.oasis-brains.org), AIBL (https://aibl.org.au) và PPMI (https://www.ppmi-info.org); bản đồ Schaefer 2018 (https://github.com/ThomasYeoLab/CBIG).
