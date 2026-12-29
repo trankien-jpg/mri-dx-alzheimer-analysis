@@ -4,6 +4,19 @@
 
 > **Tóm tắt.** Báo cáo trình bày kết quả phân tích bảy tệp dữ liệu MRI mô phỏng theo cấu trúc nghiên cứu ADNI (mỗi tệp gồm 2.175 dòng), tập trung vào bài toán phân loại ba nhãn chẩn đoán `CN`, `MCI` và `AD` trên bảng `01_mri_summary_dx.csv`. Quy trình sử dụng phép chia phân tầng theo `SYNTH_ID` (`60/20/20`, `random_state = 42`) và khóa riêng tập kiểm tra (`n = 435`) để tránh rò rỉ dữ liệu. Trên bảng `01`, các mô hình học máy đạt Macro-F1 từ `0,5017` đến `0,5353` (cao hơn mốc `Dummy` là `0,2056`); việc bật `class_weight='balanced'` nâng khả năng phát hiện lớp thiểu số `AD` lên `63,8%` đến `69,6%`, song phần lớn sai số vẫn tập trung quanh vùng chồng lấn hình thái giữa `MCI` và hai lớp biên. Trong thí nghiệm đối chứng giữa dữ liệu đa phương thức đầy đủ (`04`) và dữ liệu thiếu (`05`), việc bổ sung `APOE4`, mạng `Default`, CSF và PET giúp Macro-F1 tăng lên `0,6084` đến `0,6271`. Đáng chú ý, tỷ lệ thiếu ít nhất một chỉ số sinh học hoặc PET tăng dần theo mức độ bệnh (`p = 0,0127`), khiến cờ chỉ báo thiếu có nguy cơ tạo đường tắt phụ thuộc nguồn dữ liệu và cần được kiểm định thêm trên tệp bệnh viện ngoài `06`.
 
+## Tổng quan bài toán, phương pháp và kết quả chính
+
+Mục tiêu của bài đánh giá là khảo sát cấu trúc bảy bảng dữ liệu MRI mô phỏng theo chuẩn ADNI, xây dựng quy trình dự đoán nhãn chẩn đoán ba lớp (`CN`: bình thường, `MCI`: suy giảm nhận thức nhẹ, `AD`: Alzheimer), phân tích nguyên nhân sai số và đánh giá tác động của dữ liệu thiếu trên cùng tập cá nhân nội bộ. **Đầu vào (Input)** của bài toán chính trên bảng `01_mri_summary_dx.csv` gồm 10 đặc trưng sạch (`AGE`, `PTGENDER`, `PTEDUCAT`, sáu tỷ lệ `*_ICV_ratio` và `ICV`); ở thí nghiệm đa phương thức (`04` so với `05`), đầu vào mở rộng lên 18 đặc trưng khi bổ sung `APOE4`, bốn tiểu vùng mạng `Default`, ba chỉ số CSF (`ABETA`, `TAU`, `PTAU`) và hai chỉ số PET (`AMYLOID_PET`, `FDG`). Các cột `SYNTH_ID`, `SYNTH_COHORT`, `DX_AD_CN`, `MMSE` và sáu thể tích gốc đa cộng tuyến đều bị loại khỏi đầu vào. **Đầu ra (Output)** gồm nhãn dự đoán `DX` thuộc `{CN, MCI, AD}` cho từng mẫu kiểm tra, ma trận nhầm lẫn 3×3, các thước đo `Macro-F1`, `Balanced Accuracy`, `Recall` từng lớp, cùng chẩn đoán lỗi và sai số tái tạo ô thiếu.
+
+*Bảng 0. Tóm tắt định hướng phương pháp và kết quả chính trên tập test đã khóa (n = 435).*
+
+| Thành phần / Định hướng | Phương pháp áp dụng | Kết quả chính trên test (n = 435) |
+| --- | --- | --- |
+| 1. Quy trình sạch & chia dữ liệu | Kiểm tra trùng SYNTH_ID, khóa chia phân tầng 60/20/20 (random_state = 42), bọc tiền xử lý trong ColumnTransformer + Pipeline (chỉ fit trên train). | Train = 1.305, val = 435, test = 435 (0 ID trùng giữa các tập); 15/15 kiểm tra logic/nhiễu PASS. |
+| 2. Mô hình bảng 01 (MRI tổng hợp) | So sánh Dummy baseline với LogisticRegression (alpha = 1/C), RandomForest (300 cây) và HistGradientBoosting; thử class_weight='balanced'. | Dummy F1 = 0,2056; HistGB F1 = 0,5353 (Rec AD 0,3333); LogReg bal F1 = 0,5131 (Rec AD 0,6957); RF bal F1 = 0,5017 (Rec AD 0,6377). |
+| 3. Đa phương thức đầy đủ (04) | Giữ cố định tập chia SYNTH_ID và hai mô hình chốt (LogReg bal, RF bal), mở rộng từ 10 đặc trưng (01) lên 18 đặc trưng đa phương thức (04). | LogReg F1: 0,5131 → 0,6084 (+0,0953); RF F1: 0,5017 → 0,6193 (+0,1176); Rec AD tăng lên 0,7101–0,7391. |
+| 4. Dữ liệu thiếu & điền thiếu (05) | Đối chiếu 05 với gốc 04 bằng 4 cách điền thiếu chỉ fit trên train: Median, Median+Ind, IterativeImputer, Iterative+Ind. | Iterative tái tạo tốt hơn Median (R² = 0,28–0,62 so với ≈ 0); LogReg Iter+Ind đạt F1 = 0,6271 (cảnh báo shortcut trên 06). |
+
 ## 1. Hiểu dữ liệu, từ điển cột và phân tích khám phá (EDA)
 
 ### 1.1. Tổng quan bảy tệp dữ liệu và kiểm tra trùng lặp `SYNTH_ID`
